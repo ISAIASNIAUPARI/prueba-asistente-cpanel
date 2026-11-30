@@ -10,12 +10,16 @@
   var asistente = (guion && guion.dataset.asistente) || 'aulas';
   var nombre = (guion && guion.dataset.nombre) || 'Asistente';
   var carpetaMedia = (guion && guion.dataset.media) || '';
+  // Instalado en una subcarpeta: los enlaces que empiezan por data-sitio se abren dentro de ella.
+  var sitio = (guion && guion.dataset.sitio) || '';
+  // Cada instalación del mismo dominio guarda su propia conversación.
+  var ambito = new URL('.', location.href).pathname;
 
   var sesion = '';
-  try { sesion = sessionStorage.getItem('chat-sesion') || ''; } catch (e) {}
+  try { sesion = sessionStorage.getItem('chat-sesion' + ambito) || ''; } catch (e) {}
   if (!sesion) {
     sesion = 'web-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-    try { sessionStorage.setItem('chat-sesion', sesion); } catch (e) {}
+    try { sessionStorage.setItem('chat-sesion' + ambito, sesion); } catch (e) {}
   }
 
   var estilo = document.createElement('style');
@@ -103,12 +107,14 @@
     limpio.split(/(https?:\/\/[^\s<>"']+)/).forEach(function (parte, i) {
       if (i % 2 === 0) { destino.append(parte); return; }
       var url = parte.replace(/[.,;:!?)\]]+$/, '');
+      var cola = parte.slice(url.length);
+      if (sitio && url.indexOf(sitio) === 0) url = new URL('./' + url.slice(sitio.length), location.href).href;
       var atributos = { href: url };
       // Los enlaces del propio sitio abren en la misma pestaña; el chat conserva la conversación.
       var propio = url.indexOf(location.origin + '/') === 0;
       if (propio) atributos.title = url;
       else { atributos.target = '_blank'; atributos.rel = 'noopener noreferrer'; }
-      destino.append(crear('a', atributos, propio ? 'Abrir apartado →' : url), parte.slice(url.length));
+      destino.append(crear('a', atributos, propio ? 'Abrir apartado →' : url), cola);
     });
     archivos.forEach(function (archivo) {
       var foto = imagen(archivo);
@@ -118,18 +124,18 @@
 
   /* La conversación se conserva al cambiar de página (solo en esta pestaña). */
   var historial = [];
-  try { historial = JSON.parse(sessionStorage.getItem('chat-historial') || '[]'); } catch (e) {}
+  try { historial = JSON.parse(sessionStorage.getItem('chat-historial' + ambito) || '[]'); } catch (e) {}
   if (!Array.isArray(historial)) historial = [];
 
   function recordar(mio, contenido) {
     historial.push({ mio: mio, texto: contenido });
     historial = historial.slice(-30);
-    try { sessionStorage.setItem('chat-historial', JSON.stringify(historial)); } catch (e) {}
+    try { sessionStorage.setItem('chat-historial' + ambito, JSON.stringify(historial)); } catch (e) {}
   }
 
   function abrir(abierto) {
     panel.classList.toggle('abierto', abierto);
-    try { sessionStorage.setItem('chat-abierto', abierto ? '1' : ''); } catch (e) {}
+    try { sessionStorage.setItem('chat-abierto' + ambito, abierto ? '1' : ''); } catch (e) {}
     if (abierto) alFinal();
   }
 
@@ -139,7 +145,7 @@
     if (m.mio) burbuja(m.texto, 'cw-yo');
     else escribir(burbuja('', 'cw-bot'), m.texto);
   });
-  try { if (sessionStorage.getItem('chat-abierto')) abrir(true); } catch (e) {}
+  try { if (sessionStorage.getItem('chat-abierto' + ambito)) abrir(true); } catch (e) {}
 
   boton.addEventListener('click', function () {
     abrir(!panel.classList.contains('abierto'));
@@ -244,5 +250,3 @@
     }
   });
 })();
-
-/* actualizacion de prueba 2 */

@@ -1,3 +1,3 @@
 # Prueba de despliegue por Git en cPanel
 
-Repositorio de prueba. No contiene claves.
+Sitio de ejemplo con datos ficticios. No contiene claves.
