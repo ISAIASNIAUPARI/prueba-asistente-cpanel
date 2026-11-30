@@ -30,7 +30,7 @@ function cabecera(string $titulo, string $activo): void
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($titulo) ?> · Aula Demo</title>
-    <link rel="stylesheet" href="assets/estilos.css?v=3">
+    <link rel="stylesheet" href="assets/estilos.css?v=4">
 </head>
 <body>
 <header class="barra">

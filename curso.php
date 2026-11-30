@@ -17,6 +17,12 @@ cabecera($curso['nombre'], 'cursos.php');
 <?php pestanas(['lecciones' => 'Lecciones', 'tareas' => 'Tareas'], $tab, 'curso.php?c=' . $clave . '&'); ?>
 
 <?php if ($tab === 'lecciones'): ?>
+    <?php if (isset($curso['video'])): ?>
+        <article class="tarjeta fila">
+            <span><strong>Módulo en video:</strong> <?= e($curso['video']['titulo']) ?> (<?= (int) $curso['video']['minutos'] ?> min)</span>
+            <a class="boton" href="clase.php?c=<?= e($clave) ?>">Ver clase</a>
+        </article>
+    <?php endif; ?>
     <?php foreach ($curso['lecciones'] as $numero => $leccion): ?>
         <article class="tarjeta fila">
             <span><strong><?= $numero + 1 ?>.</strong> <?= e($leccion) ?></span>
