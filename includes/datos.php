@@ -12,12 +12,6 @@ return [
         'marketing' => [
             'nombre' => 'Introducción al Marketing', 'avance' => 60,
             'lecciones' => ['Qué es el marketing', 'Público objetivo', 'La propuesta de valor'],
-            'video' => [
-                'titulo'  => 'Psicología del dinero',
-                'minutos' => 5,
-                'archivo' => 'assets/media/clases/psicologia-dinero.mp4',
-                'portada' => 'assets/media/clases/psicologia-dinero.jpg',
-            ],
             'tarea' => 'Describe el público objetivo de un negocio', 'nota_tarea' => 8.5, 'nota_examen' => 9.0,
         ],
         'ofimatica' => [
