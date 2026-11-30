@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/prueba-git
+    - /bin/mkdir -p $DEPLOYPATH/api $DEPLOYPATH/assets/ayuda
+    - /bin/cp api/asistente.php $DEPLOYPATH/api/
+    - /bin/cp assets/chat.js $DEPLOYPATH/assets/
+    - /bin/cp assets/ayuda/*.webp $DEPLOYPATH/assets/ayuda/
